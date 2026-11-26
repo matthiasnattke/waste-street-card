@@ -1,5 +1,12 @@
 # Waste Street Card
 
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=matthiasnattke&repository=waste-street-card&category=plugin"><img src="https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant Marketplace"></a>
+  <a href="https://github.com/matthiasnattke/waste-street-card/releases/latest"><img src="https://img.shields.io/github/v/release/matthiasnattke/waste-street-card?style=for-the-badge&label=Release" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/matthiasnattke/waste-street-card?style=for-the-badge" alt="License"></a>
+  <a href="https://buymeacoffee.com/couch"><img src="https://img.shields.io/badge/Buy%20me%20a-coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
+</p>
+
 Your waste collection calendar as a little street scene: bins wait behind the fence, the bin that is due **rolls out to the kerb** the day before, and on collection day the truck drives by.
 
 ![Preview](images/preview.png)
@@ -11,11 +18,24 @@ Your waste collection calendar as a little street scene: bins wait behind the fe
 
 ## Installation
 
-**HACS (recommended):** open HACS, search for **Waste Street Card**, install it and reload the browser.
+### 1. Home Assistant Marketplace (recommended)
 
-If it does not show up yet: HACS → ⋮ → *Custom repositories* → add this repository with type *Dashboard* → install → reload the browser.
+1. Click the button below, or open **Settings > Marketplace** and search for **Waste Street Card**.
+2. Click **Download** and confirm.
+3. Reload the browser (in the app: pull down to refresh).
+4. Edit a dashboard → **Add card** → search for **Waste Street Card**. It starts with an example config.
 
-**Manual:** copy `waste-street-card.js` to `config/www/` and add `/local/waste-street-card.js` as a JavaScript module resource.
+<a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=matthiasnattke&repository=waste-street-card&category=plugin"><img src="https://img.shields.io/badge/Open%20Marketplace%20repository%20on-My-41BDF5?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Open this repository in the Home Assistant Marketplace"></a>
+
+> [!TIP]
+> Updates then appear under **Settings > Updates**, next to the Home Assistant updates.
+
+### 2. Manual installation
+
+1. Download `waste-street-card.js` from the latest [release](https://github.com/matthiasnattke/waste-street-card/releases/latest).
+2. Copy it to `<config>/www/`.
+3. **Settings > Dashboards** → ⋮ → **Resources** → add `/local/waste-street-card.js` as *JavaScript module*.
+4. Reload the browser.
 
 ## Options
 
@@ -53,6 +73,12 @@ types:
 ## Deutsch
 
 Der Abfallkalender als Straßenszene: Die fällige Tonne rollt am Vortag an den Bordstein, am Abholtag fährt das Müllauto vorbei. Die nächste Tonne steht immer links. Funktioniert mit jedem Kalender, z. B. *Waste Collection Schedule*.
+
+## ☕ Support this project
+
+I build these cards in my free time. If one of them makes your dashboard nicer, you are welcome to buy me a coffee – completely voluntary, and thank you!
+
+<a href="https://buymeacoffee.com/couch"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
 
 ## License
 
