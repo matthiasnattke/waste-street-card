@@ -32,7 +32,7 @@ Your waste collection calendar as a little street scene: bins wait behind the fe
 
 ### 2. Manual installation
 
-1. Download `waste-street-card.js` from the latest [release](https://github.com/matthiasnattke/waste-street-card/releases/latest).
+1. Download [`waste-street-card.js`](https://github.com/matthiasnattke/waste-street-card/raw/main/waste-street-card.js).
 2. Copy it to `<config>/www/`.
 3. **Settings > Dashboards** → ⋮ → **Resources** → add `/local/waste-street-card.js` as *JavaScript module*.
 4. Reload the browser.
