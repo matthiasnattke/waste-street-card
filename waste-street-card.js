@@ -181,6 +181,10 @@ svg{display:block;width:100%;height:auto}
 .tr{animation:drive 14s linear infinite}
 @keyframes drive{from{transform:translate(-60px,207px)}to{transform:translate(420px,207px)}}
 </style><ha-card>${c.title === '' ? '' : `<div class="ti">${esc(c.title != null ? c.title : T.title)}</div>`}<div class="hd">${head}</div><svg viewBox="0 50 400 162">${s}</svg></ha-card>`;
+    // Long names in some languages: squeeze the text so that it stays within its bin's space.
+    const room = W / n - 6;
+    const fit = () => this.shadowRoot.querySelectorAll('.la,.lb').forEach((t) => { if (!t.hasAttribute('textLength') && t.getComputedTextLength() > room) { t.setAttribute('textLength', room.toFixed(0)); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } });
+    requestAnimationFrame(() => { fit(); setTimeout(fit, 300); }); // ha-card draws its content a moment later
     this.shadowRoot.querySelector('ha-card').addEventListener('click', () => this.dispatchEvent(new CustomEvent('hass-more-info', { detail: { entityId: c.entity }, bubbles: true, composed: true })));
   }
 }

@@ -85,6 +85,8 @@ Der Abfallkalender als Straßenszene: Die fällige Tonne rollt am Vortag an den 
 - Bins are recognised by common German, English, French, Dutch, Italian, Spanish and Polish words in the event titles; use `types` for everything else. Dates and texts follow your Home Assistant profile.
 - Texts are available in all 65 languages and variants Home Assistant offers. English and German are maintained by the author; the others were translated by an AI (Claude) and still need a native speaker's eye. **Something sounds odd? [Improving a translation](TRANSLATING.md) takes two minutes and no programming.**
 
+![The card in Polish, Japanese, Hebrew and Greek](images/languages.png)
+
 ## ☕ Support this project
 
 I build these cards in my free time. If one of them makes your dashboard nicer, you are welcome to buy me a coffee – completely voluntary, and thank you!
