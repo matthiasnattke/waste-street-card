@@ -9,10 +9,10 @@ const WST_I18N = {
 };
 // `match` is a case-insensitive regular expression tested against the event title.
 const WST_TYPES = [
-  { key: 'bio', match: 'bio|organic|compost|garden', body: '#7a4a21', lid: '#5a3413' },
-  { key: 'paper', match: 'papier|paper|pappe|cardboard', body: '#2f6fd0', lid: '#1f56ad' },
-  { key: 'recycling', match: 'gelb|wertstoff|verpackung|recycl|packaging|plastic', body: '#f2c500', lid: '#d4a900' },
-  { key: 'residual', match: 'rest|general|residual|landfill|refuse', body: '#4a4f56', lid: '#1f2226' },
+  { key: 'bio', match: 'bio|organi|orgáni|compost|garden|food waste|gft|umido|déchets verts|végéta', body: '#7a4a21', lid: '#5a3413' },
+  { key: 'paper', match: 'papier|paper|pappe|cardboard|karton|carton|carta|cartón|papel', body: '#2f6fd0', lid: '#1f56ad' },
+  { key: 'recycling', match: 'gelb|wertstoff|verpackung|recycl|packaging|plasti|plásti|pmd|pbd|emballage|envases|tworzyw', body: '#f2c500', lid: '#d4a900' },
+  { key: 'residual', match: 'rest|general|residual|landfill|refuse|rubbish|trash|garbage|ordures|résidu|indifferenziat|zmieszan', body: '#4a4f56', lid: '#1f2226' },
 ];
 // Labels of the visual editor follow the language of the Home Assistant user.
 const WST_UI = (o) => { const el = document.querySelector('home-assistant'); return o[WST_LANG(el && el.hass)]; };
@@ -20,8 +20,43 @@ const WST_FORM = {
   en: { entity: 'Calendar', title: 'Title', days: 'Days to look ahead', exclude: 'Hide bins', exclude_: 'Pick a bin or type a word from the event title', bio: 'Organic', paper: 'Paper', recycling: 'Recycling', residual: 'General waste' },
   de: { entity: 'Kalender', title: 'Titel', days: 'Tage vorausschauen', exclude: 'Tonnen ausblenden', exclude_: 'Tonne wählen oder ein Wort aus dem Termin eintippen', bio: 'Bio', paper: 'Papier', recycling: 'Gelbe Tonne', residual: 'Restmüll' },
 };
-const WST_CAL = /abfall|m(ü|u|ue)ll|tonne|entsorg|waste|trash|garbage|rubbish|refuse|recycl|bin_?(day|collection)/i;
+const WST_CAL = /abfall|m(ü|u|ue)ll|tonne|entsorg|waste|trash|garbage|rubbish|refuse|recycl|bin_?(day|collection)|afval|d(é|e)chet|poubelle|basura|residuos|rifiuti|odpad|avfall|affald/i;
 const wstIsCal = (h, id) => { const s = h && h.states && h.states[id]; return !!s && id.startsWith('calendar.') && WST_CAL.test(id + ' ' + ((s.attributes && s.attributes.friendly_name) || '')); };
+// Numbers and times follow the user's Home Assistant profile (number format, 12/24 hours).
+let WST_F = { n: 'en', t: {} }, WST_L = null;
+const WST_SYNC = (h) => {
+  const l = (h && h.locale) || null; if (!l || l === WST_L) return; WST_L = l;
+  const num = { comma_decimal: 'en-US', decimal_comma: 'de', space_comma: 'fr', quote_decimal: 'de-CH', system: undefined }, f = l.number_format in num ? num[l.number_format] : l.language || 'en';
+  let n = f; try { new Intl.NumberFormat(f); } catch (e) { n = 'en'; }
+  WST_F = { n, t: l.time_format === '12' ? { hour: 'numeric', hour12: true } : l.time_format === '24' ? { hourCycle: 'h23' } : {} };
+};
+// Accessibility: keyboard operation, names for screen readers, visible focus, no motion when the system asks for it.
+const WST_A11Y = (card, o) => {
+  const root = card.shadowRoot; if (!root || root._a11y) return; root._a11y = true;
+  try { const s = new CSSStyleSheet(); s.replaceSync('@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}:is(button,a,input,select,[tabindex]):focus-visible{outline:2px solid var(--primary-color,#03a9f4);outline-offset:-2px}'); root.adoptedStyleSheets = [...root.adoptedStyleSheets, s]; } catch (e) { /* old browser */ }
+  const all = (q) => (q ? [...root.querySelectorAll(q)] : []), set = (e, k, v) => { if (v && !e.hasAttribute(k)) e.setAttribute(k, v); }, txt = (e) => (e ? e.textContent.replace(/\s+/g, ' ').trim() : '');
+  const foc = () => all('button,a[href],input,select,[tabindex="0"]');
+  // Name of a field or group: the label in front of it; for a switch the chosen side.
+  const before = (e) => { for (let n = e; n && n !== root; n = n.parentNode) for (let p = n.previousElementSibling; p; p = p.previousElementSibling) if (p.matches(o.label)) return txt(p.querySelector('.on') || p); return ''; };
+  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let last = null;
+  const run = () => {
+    all(o.keys).forEach((e) => { if (!e.matches('button,a')) { set(e, 'tabindex', '0'); set(e, 'role', 'button'); } });
+    all(o.toggles).forEach((e) => set(e, 'aria-pressed', String(e.classList.contains('on'))));
+    all(o.hide).forEach((e) => set(e, 'aria-hidden', 'true'));
+    all(o.alert).forEach((e) => set(e, 'role', 'alert'));
+    if (o.label) { all('input:not([type=checkbox]),select').forEach((e) => set(e, 'aria-label', before(e))); all(o.groups).forEach((e) => { set(e, 'role', 'group'); set(e, 'aria-label', before(e)); }); }
+    all('svg').forEach((e) => { const n = o.svg ? o.svg(e, txt, card) : ''; if (n) { set(e, 'role', 'img'); set(e, 'aria-label', n); } else if (!e.hasAttribute('role')) set(e, 'aria-hidden', 'true'); });
+    if (o.more) o.more(root, set, card);
+    if (calm) all('animate,animateTransform,animateMotion').forEach((e) => e.remove());
+    // The card is redrawn on updates: give the focus back to the same control.
+    if (last && !last.el.isConnected && !root.activeElement) { const n = foc()[last.i]; if (n && n.tagName === last.el.tagName) setTimeout(() => { if (n.isConnected && !root.activeElement) n.focus({ preventScroll: true }); }); else last = null; }
+  };
+  root.addEventListener('focusin', (e) => { last = { el: e.target, i: foc().indexOf(e.target) }; });
+  root.addEventListener('focusout', (e) => { const el = e.target; setTimeout(() => { if (last && last.el === el && el.isConnected) last = null; }); });
+  root.addEventListener('keydown', (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && o.keys && t.matches(o.keys) && !t.matches('button,a')) { e.preventDefault(); t.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true })); } });
+  new MutationObserver(run).observe(root, { childList: true }); run();
+};
 class WasteStreetCard extends HTMLElement {
   static getStubConfig(h) { const c = Object.keys((h && h.states) || {}).filter((i) => i.startsWith('calendar.')); return { entity: c.find((i) => wstIsCal(h, i)) || c[0] || '' }; }
   static getConfigForm() {
@@ -39,12 +74,12 @@ class WasteStreetCard extends HTMLElement {
   setConfig(c) {
     if (!c || !c.entity) throw new Error('entity (calendar) is required');
     this._c = c; this._ev = null; this._last = 0; this._state = null;
-    if (!this.shadowRoot) this.attachShadow({ mode: 'open' });
+    if (!this.shadowRoot) this.attachShadow({ mode: 'open' }); WST_A11Y(this, { keys: '.ti, style + ha-card > .hd:first-child', svg: (e, t) => [...e.querySelectorAll('text')].map(t).filter(Boolean).join(', ') });
   }
   getCardSize() { return 4; }
   getGridOptions() { return { columns: 12, rows: 'auto', min_columns: 9 }; }
 
-  set hass(h) {
+  set hass(h) { WST_SYNC(h);
     this._hass = h;
     const st = h.states[this._c.entity], s = st ? st.state + (st.attributes.start_time || '') : 'x';
     if (Date.now() - this._last > 1800000 || s !== this._state) { this._state = s; this._last = Date.now(); this._load(); }
@@ -106,7 +141,7 @@ class WasteStreetCard extends HTMLElement {
 ha-card{padding:12px 12px 8px;overflow:hidden;cursor:pointer}
 .ti{font-size:20px;padding:2px 4px 6px}
 .hd{font-size:14px;padding:0 4px 8px}
-.hd b{color:var(--primary-color,#03a9f4)}
+.hd b{color:var(--primary-color,#03a9f4);color:color-mix(in srgb,var(--primary-color,#03a9f4) 50%,var(--primary-text-color,#212121))}
 svg{display:block;width:100%;height:auto}
 .fe{fill:var(--secondary-background-color,#e6e6e6);stroke:var(--divider-color,#bdbdbd);stroke-width:1}
 .ra{stroke:var(--divider-color,#bdbdbd);stroke-width:3}

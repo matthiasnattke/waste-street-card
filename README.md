@@ -76,6 +76,15 @@ types:
 
 Der Abfallkalender als Straßenszene: Die fällige Tonne rollt am Vortag an den Bordstein, am Abholtag fährt das Müllauto vorbei. Die nächste Tonne steht immer links. Funktioniert mit jedem Kalender, z. B. *Waste Collection Schedule*.
 
+## Accessibility and languages
+
+- Everything that can be tapped also works with the keyboard (Tab, Enter, Space) and shows a visible focus.
+- Drawings and fields have names for screen readers.
+- Animations stop when the system asks for reduced motion.
+- Text contrast is checked in the light and dark default theme (WCAG AA).
+- Bins are recognised by common German, English, French, Dutch, Italian, Spanish and Polish words in the event titles; use `types` for everything else. Dates and texts follow your Home Assistant profile.
+- Texts are available in English and German; other languages fall back to English. Translations are welcome as a pull request.
+
 ## ☕ Support this project
 
 I build these cards in my free time. If one of them makes your dashboard nicer, you are welcome to buy me a coffee – completely voluntary, and thank you!
