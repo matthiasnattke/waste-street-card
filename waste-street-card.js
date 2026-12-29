@@ -1,7 +1,7 @@
 /* Waste Street Card – waste collection calendar as a street scene: bins that are due stand at the kerb.
    Works with any calendar entity (e.g. Waste Collection Schedule, ICS, local calendar).
    MIT License – see LICENSE */
-const WST_VERSION = '1.0.2';
+const WST_VERSION = '1.1.0';
 const WST_LANG = (h) => { const l = ((h && ((h.locale && h.locale.language) || h.language)) || 'en').slice(0, 2); return l === 'de' ? 'de' : 'en'; };
 const WST_I18N = {
   en: { title: 'Waste collection', bins: { bio: 'Organic', paper: 'Paper', recycling: 'Recycling', residual: 'General waste' }, none: 'no date', today: 'today', tomorrow: 'tomorrow', inDays: (n) => `in ${n} days`, loading: 'Loading waste calendar …', pickupToday: 'Collection today:', alsoTomorrow: 'tomorrow:', putOut: 'Put out today:', pickupTomorrow: '(collection tomorrow)', next: 'Next collection:', nothing: 'No dates in the calendar', and: ' and ' },
@@ -14,8 +14,28 @@ const WST_TYPES = [
   { key: 'recycling', match: 'gelb|wertstoff|verpackung|recycl|packaging|plastic', body: '#f2c500', lid: '#d4a900' },
   { key: 'residual', match: 'rest|general|residual|landfill|refuse', body: '#4a4f56', lid: '#1f2226' },
 ];
+// Labels of the visual editor follow the language of the Home Assistant user.
+const WST_UI = (o) => { const el = document.querySelector('home-assistant'); return o[WST_LANG(el && el.hass)]; };
+const WST_FORM = {
+  en: { entity: 'Calendar', title: 'Title', days: 'Days to look ahead', exclude: 'Hide bins', exclude_: 'Pick a bin or type a word from the event title', bio: 'Organic', paper: 'Paper', recycling: 'Recycling', residual: 'General waste' },
+  de: { entity: 'Kalender', title: 'Titel', days: 'Tage vorausschauen', exclude: 'Tonnen ausblenden', exclude_: 'Tonne wählen oder ein Wort aus dem Termin eintippen', bio: 'Bio', paper: 'Papier', recycling: 'Gelbe Tonne', residual: 'Restmüll' },
+};
+const WST_CAL = /abfall|m(ü|u|ue)ll|tonne|entsorg|waste|trash|garbage|rubbish|refuse|recycl|bin_?(day|collection)/i;
+const wstIsCal = (h, id) => { const s = h && h.states && h.states[id]; return !!s && id.startsWith('calendar.') && WST_CAL.test(id + ' ' + ((s.attributes && s.attributes.friendly_name) || '')); };
 class WasteStreetCard extends HTMLElement {
-  static getStubConfig() { return { entity: '' }; }
+  static getStubConfig(h) { const c = Object.keys((h && h.states) || {}).filter((i) => i.startsWith('calendar.')); return { entity: c.find((i) => wstIsCal(h, i)) || c[0] || '' }; }
+  static getConfigForm() {
+    const T = WST_UI(WST_FORM);
+    return {
+      schema: [
+        { name: 'entity', required: true, selector: { entity: { filter: { domain: 'calendar' } } } },
+        { name: 'title', selector: { text: {} } },
+        { name: 'days', selector: { number: { mode: 'box', min: 1, max: 365 } } },
+        { name: 'exclude', selector: { select: { multiple: true, custom_value: true, options: ['bio', 'paper', 'recycling', 'residual'].map((value) => ({ value, label: T[value] })) } } },
+      ],
+      computeLabel: (s) => T[s.name], computeHelper: (s) => T[s.name + '_'],
+    };
+  }
   setConfig(c) {
     if (!c || !c.entity) throw new Error('entity (calendar) is required');
     this._c = c; this._ev = null; this._last = 0; this._state = null;
@@ -105,5 +125,5 @@ svg{display:block;width:100%;height:auto}
 }
 if (!customElements.get('waste-street-card')) customElements.define('waste-street-card', WasteStreetCard);
 window.customCards = window.customCards || [];
-if (!window.customCards.some((c) => c.type === 'waste-street-card')) window.customCards.push({ type: 'waste-street-card', name: 'Waste Street Card', description: 'Waste collection calendar as a street scene' });
+if (!window.customCards.some((c) => c.type === 'waste-street-card')) window.customCards.push({ type: 'waste-street-card', name: 'Waste Street Card', description: 'Waste collection calendar as a street scene', getEntitySuggestion: (h, id) => (wstIsCal(h, id) ? { config: { type: 'custom:waste-street-card', entity: id } } : null) });
 console.info(`%c WASTE-STREET-CARD %c ${WST_VERSION} `, 'color:#fff;background:#2f6fd0;font-weight:700', 'color:#2f6fd0;background:#fff');

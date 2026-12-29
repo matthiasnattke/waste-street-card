@@ -39,6 +39,8 @@ Your waste collection calendar as a little street scene: bins wait behind the fe
 
 ## Options
 
+All common options can be set in the **visual editor** (English and German). Only your own bin list (`types`) still need the code editor. From Home Assistant 2026.6 on, the card is also **suggested** when you add a card *by entity* and pick a waste collection calendar.
+
 | Option | Description |
 |---|---|
 | `entity` | Calendar entity (required) |
