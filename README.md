@@ -14,7 +14,7 @@ Your waste collection calendar as a little street scene: bins wait behind the fe
 - The **next collection is always on the left**.
 - Works with **any calendar entity**: [Waste Collection Schedule](https://github.com/mampfes/hacs_waste_collection_schedule), an ICS calendar, or a local calendar.
 - Headline in plain words: “Put out today: Paper (collection tomorrow)”.
-- Bin types and colours are configurable; English and German texts.
+- Bin types and colours are configurable; texts in **all languages of Home Assistant**.
 
 ## Installation
 
@@ -32,14 +32,14 @@ Your waste collection calendar as a little street scene: bins wait behind the fe
 
 ### 2. Manual installation
 
-1. Download [`waste-street-card.js`](https://github.com/matthiasnattke/waste-street-card/raw/main/waste-street-card.js).
-2. Copy it to `<config>/www/`.
+1. Download [`waste-street-card.js`](https://github.com/matthiasnattke/waste-street-card/raw/main/waste-street-card.js) and, for languages other than English and German, [`waste-street-card-lang.js`](https://github.com/matthiasnattke/waste-street-card/raw/main/waste-street-card-lang.js).
+2. Copy both to the same folder, `<config>/www/`. Only the first one is added as a resource.
 3. **Settings > Dashboards** → ⋮ → **Resources** → add `/local/waste-street-card.js` as *JavaScript module*.
 4. Reload the browser.
 
 ## Options
 
-All common options can be set in the **visual editor** (English and German). Only your own bin list (`types`) still need the code editor. From Home Assistant 2026.6 on, the card is also **suggested** when you add a card *by entity* and pick a waste collection calendar.
+All common options can be set in the **visual editor**. Only your own bin list (`types`) still need the code editor. From Home Assistant 2026.6 on, the card is also **suggested** when you add a card *by entity* and pick a waste collection calendar.
 
 | Option | Description |
 |---|---|
@@ -83,7 +83,7 @@ Der Abfallkalender als Straßenszene: Die fällige Tonne rollt am Vortag an den 
 - Animations stop when the system asks for reduced motion.
 - Text contrast is checked in the light and dark default theme (WCAG AA).
 - Bins are recognised by common German, English, French, Dutch, Italian, Spanish and Polish words in the event titles; use `types` for everything else. Dates and texts follow your Home Assistant profile.
-- Texts are available in English and German; other languages fall back to English. Translations are welcome as a pull request.
+- Texts are available in all 65 languages and variants Home Assistant offers. English and German are maintained by the author; the others were translated by an AI (Claude) and still need a native speaker's eye. **Something sounds odd? [Improving a translation](TRANSLATING.md) takes two minutes and no programming.**
 
 ## ☕ Support this project
 
