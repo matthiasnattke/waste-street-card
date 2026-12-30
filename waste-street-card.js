@@ -1,7 +1,7 @@
 /* Waste Street Card – waste collection calendar as a street scene: bins that are due stand at the kerb.
    Works with any calendar entity (e.g. Waste Collection Schedule, ICS, local calendar).
    MIT License – see LICENSE */
-const WST_VERSION = '1.1.0';
+const WST_VERSION = '1.2.0';
 // English and German are built in. All other languages of Home Assistant are in waste-street-card-lang.js (made from translations/*.json) and are loaded when needed.
 const WST_ALIAS = { 'es-419': 'es', gsw: 'de', nn: 'nb', no: 'nb' };
 const WST_CODES = ['af', 'ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'cy', 'da', 'el', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fr', 'fy', 'ga', 'gl', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'ko', 'lb', 'lt', 'lv', 'mk', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt', 'pt-BR', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sr-Latn', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant'];
@@ -190,6 +190,6 @@ svg{display:block;width:100%;height:auto}
 }
 if (!customElements.get('waste-street-card')) customElements.define('waste-street-card', WasteStreetCard);
 window.customCards = window.customCards || [];
-if (!window.customCards.some((c) => c.type === 'waste-street-card')) window.customCards.push({ type: 'waste-street-card', name: 'Waste Street Card', description: 'Waste collection calendar as a street scene', getEntitySuggestion: (h, id) => (wstIsCal(h, id) ? { config: { type: 'custom:waste-street-card', entity: id } } : null) });
+if (!window.customCards.some((c) => c.type === 'waste-street-card')) window.customCards.push({ type: 'waste-street-card', name: 'Waste Street Card', description: 'Waste collection calendar as a street scene', preview: true, documentationURL: 'https://github.com/matthiasnattke/waste-street-card', getEntitySuggestion: (h, id) => (wstIsCal(h, id) ? { config: { type: 'custom:waste-street-card', entity: id } } : null) });
 console.info(`%c WASTE-STREET-CARD %c ${WST_VERSION} `, 'color:#fff;background:#2f6fd0;font-weight:700', 'color:#2f6fd0;background:#fff');
 { const el = document.querySelector('home-assistant'); if (el && el.hass) WST_LANG(el.hass); }
